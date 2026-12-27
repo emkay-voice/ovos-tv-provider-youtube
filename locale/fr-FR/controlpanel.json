@@ -14,5 +14,7 @@
  "tv_youtube.handle": "La chaîne ne peut pas être cherchée d'ici. Sur YouTube, ouvre la description de la chaîne, choisis Partager la chaîne puis Copier l'ID de la chaîne, et colle-le ici (il commence par UC).",
  "tv_youtube.there": "Tu la suis déjà.",
  "tv_youtube.news": "Chaînes d'info, en direct",
- "tv_youtube.follow_it": "Suivre"
+ "tv_youtube.follow_it": "Suivre",
+ "tv_youtube.says": "Le champ contient les autres noms que tu peux donner à la chaîne, séparés par des virgules. Si Emkay entend mal un nom, écris-le comme Emkay l'a entendu.",
+ "tv_youtube.says_save": "Enregistrer les noms"
 }

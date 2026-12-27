@@ -14,5 +14,7 @@
  "tv_youtube.handle": "Het kanaal kan hier niet worden opgezocht. Open op YouTube de beschrijving van het kanaal, kies Kanaal delen en dan Kanaal-ID kopiëren, en plak die hier (begint met UC).",
  "tv_youtube.there": "Die volg je al.",
  "tv_youtube.news": "Nieuwszenders, live",
- "tv_youtube.follow_it": "Volgen"
+ "tv_youtube.follow_it": "Volgen",
+ "tv_youtube.says": "In het veld staat hoe je de zender ook kunt noemen, met komma's ertussen. Verstaat Emkay een naam verkeerd, schrijf hem dan zoals Emkay hem hoorde.",
+ "tv_youtube.says_save": "Namen opslaan"
 }

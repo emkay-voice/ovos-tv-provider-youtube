@@ -14,5 +14,7 @@
  "tv_youtube.handle": "Kanalen kan inte slås upp härifrån. Öppna kanalens beskrivning på Youtube, välj Dela kanal och sedan Kopiera kanal-id, och klistra in det här (det börjar med UC).",
  "tv_youtube.there": "Den följer du redan.",
  "tv_youtube.news": "Nyhetskanaler, live",
- "tv_youtube.follow_it": "Följ"
+ "tv_youtube.follow_it": "Följ",
+ "tv_youtube.says": "I fältet står vad du också kan kalla kanalen, med komma emellan. Hör Emkay ett namn fel, skriv det som Emkay hörde det.",
+ "tv_youtube.says_save": "Spara namn"
 }

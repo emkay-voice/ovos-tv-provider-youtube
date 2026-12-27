@@ -5,7 +5,7 @@ listens:
   ovos.tv.youtube.list:
     does: 'control panel: the channels the user follows'
     group: read
-    reply: '{items: [{id, name}]}'
+    reply: '{items: [{id, name, says}]}'
   ovos.tv.youtube.add:
     does: 'control panel: follows a channel, a playlist or a video'
     group: admin
@@ -29,6 +29,13 @@ listens:
     data:
       id: the news channel
     reply: '{added: its name} or {error: a label of the page}'
+  ovos.tv.youtube.says:
+    does: 'control panel: saves what else a channel can be called'
+    group: admin
+    data:
+      id: the channel
+      says: the names, with commas between them; empty for the provider's own
+    reply: '{saved} or {error: a label of the page}'
   ovos.tv.youtube.settings:
     does: 'control panel: whether short videos are shown too'
     group: read

@@ -1,0 +1,148 @@
+{
+ "france24": {
+  "da": [
+   "frankrig 24",
+   "fransk 24"
+  ],
+  "nb": [
+   "frankrike 24"
+  ],
+  "sv": [
+   "frankrike 24"
+  ],
+  "de": [
+   "frankreich 24"
+  ],
+  "nl": [
+   "frankrijk 24"
+  ],
+  "es": [
+   "francia 24"
+  ],
+  "gl": [
+   "francia 24"
+  ],
+  "it": [
+   "francia 24"
+  ],
+  "pt": [
+   "frança 24"
+  ],
+  "ca": [
+   "frança 24"
+  ],
+  "eu": [
+   "frantzia 24"
+  ],
+  "fr": [
+   "france vingt quatre"
+  ],
+  "en": [
+   "france twenty four"
+  ]
+ },
+ "aljazeera": {
+  "": [
+   "al jazira",
+   "aljazeera"
+  ],
+  "es": [
+   "al yazira"
+  ],
+  "gl": [
+   "al yazira"
+  ],
+  "de": [
+   "al dschasira"
+  ],
+  "da": [
+   "al jazera"
+  ],
+  "nb": [
+   "al jazera"
+  ],
+  "sv": [
+   "al jazira"
+  ]
+ },
+ "dw": {
+  "": [
+   "dw"
+  ]
+ },
+ "euronews": {
+  "": [
+   "euro news"
+  ],
+  "da": [
+   "euro nyheder",
+   "euronyheder"
+  ],
+  "nb": [
+   "euro nyheter",
+   "euronyheter"
+  ],
+  "sv": [
+   "euro nyheter",
+   "euronyheter"
+  ],
+  "de": [
+   "euro nachrichten"
+  ],
+  "nl": [
+   "euro nieuws"
+  ],
+  "es": [
+   "euro noticias"
+  ],
+  "gl": [
+   "euro noticias"
+  ],
+  "pt": [
+   "euro notícias"
+  ],
+  "it": [
+   "euro notizie"
+  ],
+  "ca": [
+   "euro notícies"
+  ],
+  "fr": [
+   "euro nouvelles"
+  ],
+  "eu": [
+   "euro albisteak"
+  ]
+ },
+ "rtve": {
+  "": [
+   "24 horas",
+   "canal 24"
+  ]
+ },
+ "nhk": {
+  "": [
+   "nhk"
+  ]
+ },
+ "cna": {
+  "": [
+   "channel news asia"
+  ]
+ },
+ "abc": {
+  "": [
+   "abc news"
+  ]
+ },
+ "cbc": {
+  "": [
+   "cbc"
+  ]
+ },
+ "trt": {
+  "": [
+   "trt"
+  ]
+ }
+}

@@ -14,8 +14,10 @@
 
 """YouTube channels as television channels for ovos-skill-tv: follow a channel, and its newest videos play one after the
 other. In YouTube's own player, as YouTube offers it for other pages; nothing is taken out of it. See README.md."""
+import json
 import logging
 import re
+from pathlib import Path
 
 from ovos_skill_tv.own import slug
 from ovos_skill_tv.provider import PLAYER, Channel, TVProvider
@@ -49,6 +51,10 @@ NEWS = (
     ("cbc-news", "CBC News", "", "en", "CBC, Canada", "UCuFFtHWoLl5fauMMD5Ww2jA", ()),
     ("trt-world", "TRT World", "", "en", "TRT, Türkiye", "UC7fWeaHhqgM4Ry-RMpM2YYw", ()),
 )
+#: {the first part of the id: {language or "": what else it may be heard as}}: "Frankrig 24" for France 24 in Danish
+NAMES = json.loads((Path(__file__).parent / "names.json").read_text(encoding="utf-8"))
+#: so many names a channel may have: the device has to learn each of them in every sentence
+NAMES_MOST = 6
 LANGUAGES = {"en": "English", "fr": "français", "es": "español", "ar": "العربية", "de": "Deutsch", "it": "italiano", "pt": "português"}
 
 
@@ -102,7 +108,7 @@ class YouTubeProvider(TVProvider):
         super().__init__(*args, **kwargs)
         self._heard, self._local_only, self._lang = [], False, ""
         for name, handler in (("list", self.panel_list), ("add", self.panel_add), ("remove", self.panel_remove),
-                              ("news", self.panel_news), ("follow", self.panel_follow),
+                              ("news", self.panel_news), ("follow", self.panel_follow), ("says", self.panel_says),
                               ("settings", self.panel_settings), ("save", self.panel_save)):
             self._hear(BUS + name, handler)
         for name in ("ovos.local_only.changed", "ovos.local_only.status.response"):
@@ -125,15 +131,26 @@ class YouTubeProvider(TVProvider):
     def _mine(self):
         return self.settings.get("channels") or []
 
+    def _heard_as(self, c, lang):
+        """What else a channel can be called: the user's own words, or for the news channels what they are heard as."""
+        if c.get("says"):
+            return c["says"]
+        known = next((n for n in NEWS if n[0] == c.get("news")), None)
+        if not known:
+            return []
+        names = NAMES.get(known[0].partition("-")[0]) or {}
+        return list(dict.fromkeys(filter(None, [known[2], *names.get(lang[:2].lower(), []), *names.get("", [])])))
+
     def channels(self, lang, country):
         self._lang = lang
-        out, news = [], {n[0]: n for n in NEWS}
+        out, news, taken = [], {n[0]: n for n in NEWS}, {said(c["name"]) for c in self._mine()}
         for c in self._mine():
             known = news.get(c.get("news"))
-            says = [said(c["name"])] + ([known[2]] if known and known[2] and not any(known[2] in o.says for o in out) else [])
+            more = [n for n in self._heard_as(c, lang) if n not in taken][:NAMES_MOST - 1]     # one channel each, the first followed
+            taken.update(more)
             out.append(Channel(id=c["id"], name=c["name"], kind=PLAYER, sender=known[4] if known else "YouTube",
                                why="Shown in the player YouTube offers for other pages; the user chose the channel",
-                               says=says, url=address(c["kind"], c["yt"], bool(self.settings.get("short"))),
+                               says=[said(c["name"]), *more], url=address(c["kind"], c["yt"], bool(self.settings.get("short"))),
                                site="https://www.youtube.com", listing=known[6] if known else ()))
         return out
 
@@ -144,7 +161,7 @@ class YouTubeProvider(TVProvider):
         self.changed()
 
     def panel_list(self, message):
-        self.bus.emit(message.response({"items": [{"id": c["id"], "name": c["name"]} for c in self._mine()]}))
+        self.bus.emit(message.response({"items": [{"id": c["id"], "name": c["name"], "says": ", ".join(self._heard_as(c, self._lang))} for c in self._mine()]}))
 
     def panel_add(self, message):
         self.bus.emit(message.response(self._add(message.data or {})))
@@ -203,6 +220,20 @@ class YouTubeProvider(TVProvider):
         self.bus.emit(message.response({"removed": len(left) < len(self._mine())}))
         self.settings["channels"] = left
         self._new()
+
+    def panel_says(self, message):
+        """The user's own words for a channel, with commas between them; none: ours again."""
+        data = message.data or {}
+        words = list(dict.fromkeys(filter(None, (said(w) for w in str(data.get("says") or "").split(",")))))
+        mine = [dict(c) for c in self._mine()]
+        found = next((c for c in mine if c["id"] == data.get("id")), None)
+        if not found:
+            self.bus.emit(message.response({"error": "tv_youtube.bad"}))
+            return
+        found["says"] = [w for w in words if w != said(found["name"])][:NAMES_MOST - 1]
+        self.settings["channels"] = mine
+        self._new()
+        self.bus.emit(message.response({"saved": True}))
 
     def panel_settings(self, message):
         self.bus.emit(message.response({"short": bool(self.settings.get("short"))}))

@@ -21,7 +21,18 @@
      "label": "tv_youtube.remove",
      "send": "ovos.tv.youtube.remove"
     }
-   ]
+   ],
+   "rename": {
+    "field": "says",
+    "send": "ovos.tv.youtube.says",
+    "max_length": 200,
+    "label": "tv_youtube.says_save"
+   },
+   "text": "{name}"
+  },
+  {
+   "type": "text",
+   "text": "tv_youtube.says"
   },
   {
    "type": "list",

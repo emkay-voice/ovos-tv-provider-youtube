@@ -23,6 +23,11 @@ There are no channels to begin with. You choose them in the control panel (YouTu
 Many of them are paid for by a state, so who sends it is written at each. Then say "show Al Jazeera", or "what is on France 24
 English?" when a TV guide knows its programmes. If a station stops sending, the player says so.
 
+**Names in your language.** "France 24" is not always written so by a speech recognition that listens for Danish or Spanish. So the
+news channels also answer to what they may be heard as: "Frankrig 24", "Francia 24", "Euro nyheder", "Al Yazira" (`names.json`;
+better ones are welcome). In the control panel you can change what else a channel can be called, for every channel you follow: write it
+as Emkay heard it.
+
 **Any other channel.** Add it with a link and the name you want to say:
 
 | Link | You get |

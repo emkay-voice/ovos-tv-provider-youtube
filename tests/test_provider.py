@@ -8,7 +8,7 @@ from ovos_bus_client.message import Message
 from ovos_skill_tv.provider import fits
 from ovos_utils.fakebus import FakeBus
 
-from ovos_tv_provider_youtube import LANGUAGES, NEWS, YouTubeProvider, address, link_of
+from ovos_tv_provider_youtube import LANGUAGES, NAMES, NAMES_MOST, NEWS, YouTubeProvider, address, link_of, said
 
 ROOT = Path(__file__).resolve().parents[1]
 NASA = "UCLA_DiR1FfKNvjuUpBHmylQ"
@@ -69,13 +69,38 @@ def test_a_news_channel_is_followed_with_one_press(tv):
     assert "france24-fr" not in [r["id"] for r in ask(tv, "news")["items"]]
     first, second = tv.channels("fr-FR", "FR")
     assert "live_stream?channel=UCCCPCZNChQdGa9EkATeye4g&" in first.url and first.listing == ("FR", "France 24") and not fits(first)
-    assert first.says == ["france 24 français", "france 24"] and second.says == ["france 24 español"]      # one of them is "france 24"
+    assert first.says == ["france 24 français", "france 24", "france vingt quatre"] and second.says == ["france 24 español"]      # one is "france 24"
 
 
 def test_what_a_channel_sends_now(tv):
     assert ask(tv, "add", link="@NASA", name="NASA") == {"added": "NASA"}          # its videos …
     assert ask(tv, "add", link="https://www.youtube.com/@NASA/live", name="NASA live") == {"added": "NASA live"}        # … and live
     assert [("live_stream" in c.url) for c in tv.channels("en-US", "US")] == [False, True]
+
+
+def test_names_in_the_users_language(tv):
+    """A speech recognition for Danish may write "Frankrig 24"."""
+    ask(tv, "follow", id="france24-en"), ask(tv, "follow", id="euronews-en")
+    f24, euro = tv.channels("da-DK", "DK")
+    assert {"france 24", "frankrig 24"} <= set(f24.says) and {"euronews", "euro news", "euro nyheder"} <= set(euro.says)
+    assert "francia 24" in tv.channels("es-ES", "ES")[0].says and "frankrig 24" not in tv.channels("es-ES", "ES")[0].says
+
+
+def test_the_users_own_words(tv):
+    ask(tv, "add", link=NASA, name="NASA"), ask(tv, "follow", id="france24-en")
+    tv.channels("da-DK", "DK")
+    assert "frankrig 24" in ask(tv, "list")["items"][1]["says"]
+    assert ask(tv, "says", id="nasa", says="Nassa, rumfart,, NASA ") == {"saved": True} and ask(tv, "list")["items"][0]["says"] == "nassa, rumfart"
+    assert tv.channels("da-DK", "DK")[0].says == ["nasa", "nassa", "rumfart"]
+    ask(tv, "says", id="france-24-english", says="frans") and ask(tv, "says", id="france-24-english", says=" ")      # none: ours again
+    assert "frankrig 24" in tv.channels("da-DK", "DK")[1].says and "error" in ask(tv, "says", id="nobody", says="x")
+
+
+def test_names_are_few_and_plain():
+    assert set(NAMES) <= {n[0].partition("-")[0] for n in NEWS}
+    for by_lang in NAMES.values():
+        assert all(n == said(n) for names in by_lang.values() for n in names)
+        assert all(len(names) + len(by_lang.get("", [])) <= NAMES_MOST - 2 for lang, names in by_lang.items() if lang)
 
 
 def test_the_news_channels():

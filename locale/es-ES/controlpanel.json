@@ -14,5 +14,7 @@
  "tv_youtube.handle": "Desde aquí no se puede buscar el canal. En YouTube, abre la descripción del canal, elige Compartir canal y luego Copiar ID del canal, y pégalo aquí (empieza por UC).",
  "tv_youtube.there": "Ese ya lo sigues.",
  "tv_youtube.news": "Canales de noticias, en directo",
- "tv_youtube.follow_it": "Seguir"
+ "tv_youtube.follow_it": "Seguir",
+ "tv_youtube.says": "En el campo está cómo más puedes llamar al canal, separado por comas. Si Emkay oye mal un nombre, escríbelo como lo oyó Emkay.",
+ "tv_youtube.says_save": "Guardar nombres"
 }
