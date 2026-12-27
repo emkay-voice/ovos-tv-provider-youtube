@@ -16,6 +16,22 @@ There are no channels to begin with. Add one in the control panel (YouTube on TV
 | a playlist | the playlist |
 | a video | that one, for a broadcast that goes on day and night |
 
+Some to begin with, if you like. Copy the ID into the link:
+
+| Channel | ID |
+|---|---|
+| TED (talks) | `UCAuUUnT6oDeKwE6v1NGQxug` |
+| TED-Ed (short lessons) | `UCsooa4yRKGN_zEE8iknghZA` |
+| NASA | `UCLA_DiR1FfKNvjuUpBHmylQ` |
+| European Space Agency | `UCIBaDdAbGlFDeS33shmlD0A` |
+| The Royal Institution (science lectures) | `UCYeF244yNGuFefuFKqxIAXw` |
+| Kurzgesagt – In a Nutshell | `UCsXVk37bltHxD1rDPwtNM8Q` |
+| StarTalk (Neil deGrasse Tyson) | `UCqoAEDirJPjEUFcF2FklnBA` |
+| DW Documentary | `UCW39zufHfsuGgpLviKh297Q` |
+| Numberphile | `UCoxcjq-8xIDTYp3uz647V5A` |
+
+We have no agreement with any of them. They play in YouTube's own player, like every other channel here.
+
 Then say "show *name*", "next channel" or "stop".
 
 **In a browser, as Emkay on a phone,** the `@name` can't be looked up, since YouTube doesn't let other pages read it. Use the channel's
