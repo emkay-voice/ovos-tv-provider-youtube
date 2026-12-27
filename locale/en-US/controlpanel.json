@@ -12,5 +12,7 @@
  "tv_youtube.bad": "That is not a link to YouTube.",
  "tv_youtube.no_name": "Give the channel a name.",
  "tv_youtube.handle": "The channel can't be looked up from here. On YouTube, open the channel's description, choose Share channel, then Copy channel ID, and paste that (it begins with UC).",
- "tv_youtube.there": "You follow that one already."
+ "tv_youtube.there": "You follow that one already.",
+ "tv_youtube.news": "News channels, live",
+ "tv_youtube.follow_it": "Follow"
 }

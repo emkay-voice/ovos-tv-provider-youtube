@@ -24,6 +24,20 @@
    ]
   },
   {
+   "type": "list",
+   "heading": "tv_youtube.news",
+   "query": "ovos.tv.youtube.news",
+   "key": "id",
+   "title": "{name}",
+   "text": "{about}",
+   "actions": [
+    {
+     "label": "tv_youtube.follow_it",
+     "send": "ovos.tv.youtube.follow"
+    }
+   ]
+  },
+  {
    "type": "form",
    "heading": "tv_youtube.follow",
    "save": {

@@ -12,5 +12,7 @@
  "tv_youtube.bad": "Això no és un enllaç de YouTube.",
  "tv_youtube.no_name": "Posa un nom al canal.",
  "tv_youtube.handle": "Des d'aquí no es pot buscar el canal. A YouTube, obre la descripció del canal, tria Comparteix el canal i després Copia l'ID del canal, i enganxa'l aquí (comença per UC).",
- "tv_youtube.there": "Aquest ja el segueixes."
+ "tv_youtube.there": "Aquest ja el segueixes.",
+ "tv_youtube.news": "Canals de notícies, en directe",
+ "tv_youtube.follow_it": "Segueix"
 }

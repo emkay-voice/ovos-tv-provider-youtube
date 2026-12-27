@@ -12,5 +12,7 @@
  "tv_youtube.bad": "Det er ikke et link til YouTube.",
  "tv_youtube.no_name": "Giv kanalen et navn.",
  "tv_youtube.handle": "Kanalen kan ikke slås op herfra. Åbn kanalens beskrivelse på YouTube, vælg Del kanal og så Kopiér kanal-id, og sæt det ind her (det begynder med UC).",
- "tv_youtube.there": "Den følger du allerede."
+ "tv_youtube.there": "Den følger du allerede.",
+ "tv_youtube.news": "Nyhedskanaler, live",
+ "tv_youtube.follow_it": "Følg"
 }

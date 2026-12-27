@@ -19,6 +19,16 @@ listens:
     data:
       id: the channel
     reply: '{removed}'
+  ovos.tv.youtube.news:
+    does: 'control panel: the news channels one can follow, without those already followed'
+    group: read
+    reply: '{items: [{id, name, about}]}'
+  ovos.tv.youtube.follow:
+    does: 'control panel: follows one of the news channels'
+    group: admin
+    data:
+      id: the news channel
+    reply: '{added: its name} or {error: a label of the page}'
   ovos.tv.youtube.settings:
     does: 'control panel: whether short videos are shown too'
     group: read

@@ -12,5 +12,7 @@
  "tv_youtube.bad": "Iso non é unha ligazón de YouTube.",
  "tv_youtube.no_name": "Ponlle un nome á canle.",
  "tv_youtube.handle": "Desde aquí non se pode buscar a canle. En YouTube, abre a descrición da canle, escolle Compartir canle e logo Copiar ID da canle, e pégao aquí (comeza por UC).",
- "tv_youtube.there": "Esa xa a segues."
+ "tv_youtube.there": "Esa xa a segues.",
+ "tv_youtube.news": "Canles de noticias, en directo",
+ "tv_youtube.follow_it": "Seguir"
 }

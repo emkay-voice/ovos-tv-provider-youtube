@@ -12,5 +12,7 @@
  "tv_youtube.bad": "Dat is geen link naar YouTube.",
  "tv_youtube.no_name": "Geef het kanaal een naam.",
  "tv_youtube.handle": "Het kanaal kan hier niet worden opgezocht. Open op YouTube de beschrijving van het kanaal, kies Kanaal delen en dan Kanaal-ID kopiëren, en plak die hier (begint met UC).",
- "tv_youtube.there": "Die volg je al."
+ "tv_youtube.there": "Die volg je al.",
+ "tv_youtube.news": "Nieuwszenders, live",
+ "tv_youtube.follow_it": "Volgen"
 }

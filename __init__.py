@@ -24,11 +24,37 @@ LOG = logging.getLogger(__name__)
 BUS = "ovos.tv.youtube."
 PLAYER_PAGE = "https://www.youtube-nocookie.com/embed/"
 _ID = r"[A-Za-z0-9_-]"
+#: news channels that send live on YouTube day and night: id, name, what else one may say, language, who sends it, YouTube's
+#: channel id, and the country whose TV guide has its programmes, with its name there
+NEWS = (
+    ("france24-en", "France 24 English", "france 24", "en", "France Médias Monde, France", "UCQfwfsi5VrQ8yKZ-UWmAEFg", ("FR", "France 24 English")),
+    ("france24-fr", "France 24 français", "france 24", "fr", "France Médias Monde, France", "UCCCPCZNChQdGa9EkATeye4g", ("FR", "France 24")),
+    ("france24-es", "France 24 Español", "france 24", "es", "France Médias Monde, France", "UCUdOoVWuWmgo1wByzcsyKDQ", ("FR", "France 24 Spanish")),
+    ("france24-ar", "France 24 Arabic", "france 24", "ar", "France Médias Monde, France", "UCdTyuXgmJkG_O8_75eqej-w", ()),
+    ("aljazeera-en", "Al Jazeera English", "al jazeera", "en", "Al Jazeera Media Network, Qatar", "UCNye-wNBqNL5ZzHSJj3l8Bg",
+     ("BE", "Al Jazeera English")),
+    ("dw-en", "DW News", "deutsche welle", "en", "Deutsche Welle, Deutschland", "UCknLrEdhRCp1aegoMqRaCZg", ("DE", "DW English")),
+    ("dw-es", "DW Español", "deutsche welle", "es", "Deutsche Welle, Deutschland", "UCT4Jg8h03dD0iN3Pb5L0PMA", ("DE", "DW Espanol")),
+    ("dw-ar", "DW Arabic", "deutsche welle", "ar", "Deutsche Welle, Deutschland", "UC30ditU5JI16o5NbFsHde_Q", ()),
+    ("euronews-en", "Euronews English", "euronews", "en", "Euronews", "UCSrZ3UV4jOidv8ppoVuvW9Q", ("FR", "Euronews English")),
+    ("euronews-de", "Euronews Deutsch", "euronews", "de", "Euronews", "UCACdxU3VrJIJc7ujxtHWs1w", ("FR", "Euronews German")),
+    ("euronews-fr", "Euronews français", "euronews", "fr", "Euronews", "UCW2QcKZiU8aUGg4yxCIditg", ("FR", "Euronews French")),
+    ("euronews-es", "Euronews Español", "euronews", "es", "Euronews", "UCyoGb3SMlTlB8CLGVH4c8Rw", ("FR", "Euronews Spanish")),
+    ("euronews-it", "Euronews Italiano", "euronews", "it", "Euronews", "UC1mX9vuLOYf8fhaXS_KcDRg", ("FR", "Euronews Italian")),
+    ("euronews-pt", "Euronews Português", "euronews", "pt", "Euronews", "UCUmEPYxmnyQDeRUcFkslmQw", ("FR", "Euronews Portuguese")),
+    ("rtve-24h", "Canal 24 Horas", "", "es", "RTVE, España", "UC7QZIf0dta-XPXsp9Hv4dTw", ("ES", "24 Horas")),
+    ("nhk-world", "NHK World", "", "en", "NHK, Japan", "UCSPEjw8F2nQDtmUKPFNF7_A", ()),
+    ("cna", "CNA", "channel news asia", "en", "Mediacorp, Singapore", "UC83jt4dlz1Gjl58fzQrrKZg", ()),
+    ("abc-australia", "ABC News Australia", "", "en", "ABC, Australia", "UCVgO39Bk5sMo66-6o6Spn6Q", ()),
+    ("cbc-news", "CBC News", "", "en", "CBC, Canada", "UCuFFtHWoLl5fauMMD5Ww2jA", ()),
+    ("trt-world", "TRT World", "", "en", "TRT, Türkiye", "UC7fWeaHhqgM4Ry-RMpM2YYw", ()),
+)
+LANGUAGES = {"en": "English", "fr": "français", "es": "español", "ar": "العربية", "de": "Deutsch", "it": "italiano", "pt": "português"}
 
 
 def link_of(text):
-    """What a link is: ("channel", "UC…"), ("list", "PL…"), ("video", "…"), ("page", address) for one that has to be looked
-    up, or None."""
+    """What a link is: ("channel", "UC…"), ("live", "UC…") for what the channel sends right now, ("list", "PL…"), ("video", "…"),
+    ("page", address) or ("live page", address) for one that has to be looked up, or None."""
     text = (text or "").strip()
     if re.fullmatch(rf"UC{_ID}{{22}}", text):
         return "channel", text
@@ -41,23 +67,29 @@ def link_of(text):
     asked = dict(p.split("=", 1) for p in query.split("&") if "=" in p)
     channel = re.match(rf"channel/(UC{_ID}{{22}})(?:/|$)", path)
     if channel:
-        return "channel", channel[1]
+        return "live" if re.search(r"/live/?$", path) else "channel", channel[1]
     if re.fullmatch(rf"{_ID}{{12,64}}", asked.get("list", "")):
         return "list", asked["list"]
     video = asked.get("v") if path == "watch" else path if m[1] == "youtu.be" else path[5:] if path.startswith("live/") else ""
     if re.fullmatch(rf"{_ID}{{11}}", video or ""):
         return "video", video
     name = re.match(r"(@[\w.%-]{3,120}|(?:c|user)/[\w.%-]{1,120})(?:/|$)", path)
-    return ("page", f"https://www.youtube.com/{name[1]}") if name else None
+    return ("live page" if re.search(r"/live/?$", path) else "page", f"https://www.youtube.com/{name[1]}") if name else None
 
 
 def address(kind, id_, short=False):
     """The player's address. A channel's list has the newest first: "UU" is all of it, "UULF" the ordinary videos."""
     if kind == "video":                           # one that is sent day and night, or again and again
         return f"{PLAYER_PAGE}{id_}?autoplay=1&loop=1&playlist={id_}"
+    if kind == "live":                            # YouTube finds what the channel sends now; the video's own id changes
+        return f"{PLAYER_PAGE}live_stream?channel={id_}&autoplay=1"
     if kind == "channel":
         id_ = ("UU" if short else "UULF") + id_[2:]
     return f"{PLAYER_PAGE}videoseries?list={id_}&autoplay=1&loop=1"
+
+
+def said(name):
+    return " ".join(re.findall(r"\w+", name.lower().replace("'", "").replace("’", "")))
 
 
 class YouTubeProvider(TVProvider):
@@ -68,8 +100,9 @@ class YouTubeProvider(TVProvider):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self._heard, self._local_only = [], False
+        self._heard, self._local_only, self._lang = [], False, ""
         for name, handler in (("list", self.panel_list), ("add", self.panel_add), ("remove", self.panel_remove),
+                              ("news", self.panel_news), ("follow", self.panel_follow),
                               ("settings", self.panel_settings), ("save", self.panel_save)):
             self._hear(BUS + name, handler)
         for name in ("ovos.local_only.changed", "ovos.local_only.status.response"):
@@ -93,11 +126,16 @@ class YouTubeProvider(TVProvider):
         return self.settings.get("channels") or []
 
     def channels(self, lang, country):
-        return [Channel(id=c["id"], name=c["name"], kind=PLAYER, sender="YouTube",
-                        why="Shown in the player YouTube offers for other pages; the user chose the channel",
-                        says=[" ".join(re.findall(r"\w+", c["name"].lower().replace("'", "").replace("’", "")))],
-                        url=address(c["kind"], c["yt"], bool(self.settings.get("short"))),
-                        site="https://www.youtube.com") for c in self._mine()]
+        self._lang = lang
+        out, news = [], {n[0]: n for n in NEWS}
+        for c in self._mine():
+            known = news.get(c.get("news"))
+            says = [said(c["name"])] + ([known[2]] if known and known[2] and not any(known[2] in o.says for o in out) else [])
+            out.append(Channel(id=c["id"], name=c["name"], kind=PLAYER, sender=known[4] if known else "YouTube",
+                               why="Shown in the player YouTube offers for other pages; the user chose the channel",
+                               says=says, url=address(c["kind"], c["yt"], bool(self.settings.get("short"))),
+                               site="https://www.youtube.com", listing=known[6] if known else ()))
+        return out
 
     # -- its page in the control panel --------------------------------------------------
 
@@ -118,16 +156,32 @@ class YouTubeProvider(TVProvider):
         if not re.search(r"\w", name):
             return {"error": "tv_youtube.no_name"}
         kind, id_ = found
-        if kind == "page":                        # "@NASA": YouTube's own page says which channel it is
+        live = kind.startswith("live")
+        if kind.endswith("page"):                 # "@NASA": YouTube's own page says which channel it is
             id_ = None if self._local_only else self._look_up(id_)
             if not id_:
                 return {"error": "tv_youtube.handle"}
-            kind = "channel"
-        if any(c["yt"] == id_ for c in self._mine()):
+            kind = "live" if live else "channel"
+        return self._follow(name, kind, id_)
+
+    def _follow(self, name, kind, id_, **more):
+        if any((c["yt"], c["kind"]) == (id_, kind) for c in self._mine()):
             return {"error": "tv_youtube.there"}
-        self.settings["channels"] = self._mine() + [{"id": slug(name, {c["id"] for c in self._mine()}), "name": name, "kind": kind, "yt": id_}]
+        self.settings["channels"] = self._mine() + [{"id": slug(name, {c["id"] for c in self._mine()}), "name": name, "kind": kind,
+                                                     "yt": id_, **more}]
         self._new()
         return {"added": name}
+
+    def panel_news(self, message):
+        """The news channels one can follow, those in the user's language first."""
+        mine = {(c["yt"], c["kind"]) for c in self._mine()}
+        rows = [n for n in NEWS if (n[5], "live") not in mine]
+        rows.sort(key=lambda n: n[3] != self._lang[:2])
+        self.bus.emit(message.response({"items": [{"id": n[0], "name": n[1], "about": f"{LANGUAGES[n[3]]} · {n[4]}"} for n in rows]}))
+
+    def panel_follow(self, message):
+        found = next((n for n in NEWS if n[0] == (message.data or {}).get("id")), None)
+        self.bus.emit(message.response(self._follow(found[1], "live", found[5], news=found[0]) if found else {"error": "tv_youtube.bad"}))
 
     @staticmethod
     def _look_up(page):

@@ -8,11 +8,27 @@ This is an alpha.
 
 ## Follow a channel
 
-There are no channels to begin with. Add one in the control panel (YouTube on TV) with a link and the name you want to say:
+There are no channels to begin with. You choose them in the control panel (YouTube on TV).
+
+**News, live.** These send day and night on YouTube, and one press follows them:
+
+| Language | Channels |
+|---|---|
+| English | France 24, Al Jazeera, DW News, Euronews, NHK World, CNA, ABC News Australia, CBC News, TRT World |
+| French | France 24, Euronews |
+| Spanish | France 24, DW, Euronews, Canal 24 Horas (RTVE) |
+| German, Italian, Portuguese | Euronews |
+| Arabic | France 24, DW |
+
+Many of them are paid for by a state, so who sends it is written at each. Then say "show Al Jazeera", or "what is on France 24
+English?" when a TV guide knows its programmes. If a station stops sending, the player says so.
+
+**Any other channel.** Add it with a link and the name you want to say:
 
 | Link | You get |
 |---|---|
 | a channel: `youtube.com/@name`, or its ID (`UC…`) | its newest videos, one after the other |
+| a channel's live page: `youtube.com/@name/live`, or `youtube.com/channel/UC…/live` | what it sends live right now |
 | a playlist | the playlist |
 | a video | that one, for a broadcast that goes on day and night |
 
@@ -48,7 +64,8 @@ terms don't allow its videos to be shown in other ways. So
 - **YouTube decides about adverts**, and about which videos may be shown on other pages. One that may not says so in the player.
 - **You change channel by voice**, since the television's own buttons can't be on top of the player.
 - **It stays on this screen.** The player is a web page, so it can't be sent to a television in another room as an ordinary stream can.
-- **There is no programme** to ask for: a channel begins with the newest video each time.
+- **Only the live news channels have programmes** to ask for, from the TV guide of [ovos-skill-tv](https://github.com/emkay-voice/ovos-skill-tv).
+  Any other channel begins with the newest video each time.
 
 **Children:** Emkay doesn't check whether the videos suit children, and the player can suggest others. For something chosen by
 hand, there is [Archive TV](https://github.com/emkay-voice/ovos-tv-provider-archive).

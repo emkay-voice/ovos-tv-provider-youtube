@@ -12,5 +12,7 @@
  "tv_youtube.bad": "Det är ingen länk till Youtube.",
  "tv_youtube.no_name": "Ge kanalen ett namn.",
  "tv_youtube.handle": "Kanalen kan inte slås upp härifrån. Öppna kanalens beskrivning på Youtube, välj Dela kanal och sedan Kopiera kanal-id, och klistra in det här (det börjar med UC).",
- "tv_youtube.there": "Den följer du redan."
+ "tv_youtube.there": "Den följer du redan.",
+ "tv_youtube.news": "Nyhetskanaler, live",
+ "tv_youtube.follow_it": "Följ"
 }

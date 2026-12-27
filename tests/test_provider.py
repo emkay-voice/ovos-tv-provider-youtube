@@ -8,7 +8,7 @@ from ovos_bus_client.message import Message
 from ovos_skill_tv.provider import fits
 from ovos_utils.fakebus import FakeBus
 
-from ovos_tv_provider_youtube import YouTubeProvider, address, link_of
+from ovos_tv_provider_youtube import LANGUAGES, NEWS, YouTubeProvider, address, link_of
 
 ROOT = Path(__file__).resolve().parents[1]
 NASA = "UCLA_DiR1FfKNvjuUpBHmylQ"
@@ -37,7 +37,8 @@ def ask(tv, name, /, **data):
     ("https://www.youtube.com/playlist?list=PL2aBZuCeDwlQhnnhiPLrFBFKYNmWMHOTg", ("list", "PL2aBZuCeDwlQhnnhiPLrFBFKYNmWMHOTg")),
     ("https://youtu.be/21X5lGlDOfg?si=abc", ("video", "21X5lGlDOfg")), ("https://m.youtube.com/watch?v=21X5lGlDOfg&t=3", ("video", "21X5lGlDOfg")),
     ("https://www.youtube.com/live/21X5lGlDOfg", ("video", "21X5lGlDOfg")), ("https://youtube.com.example.org/@NASA", None),
-    ("https://example.org/watch?v=21X5lGlDOfg", None), ("https://www.youtube.com/", None), ('https://youtu.be/"onload', None), ("", None), (None, None)])
+    ("https://example.org/watch?v=21X5lGlDOfg", None), ("https://www.youtube.com/", None), ('https://youtu.be/"onload', None), ("", None), (None, None),
+    (f"https://www.youtube.com/channel/{NASA}/live", ("live", NASA)), ("https://www.youtube.com/@NASA/live", ("live page", "https://www.youtube.com/@NASA"))])
 def test_links(text, found):
     assert link_of(text) == found
 
@@ -57,6 +58,29 @@ def test_followed_and_left(tv):
     ask(tv, "save", short=True)
     assert ask(tv, "settings") == {"short": True} and "list=UULA_" in tv.channels("en-US", "US")[0].url
     assert ask(tv, "remove", id=channel.id) == {"removed": True} and tv.channels("en-US", "US") == []
+
+
+def test_a_news_channel_is_followed_with_one_press(tv):
+    assert tv.channels("fr-FR", "FR") == []
+    rows = ask(tv, "news")["items"]
+    assert len(rows) == len(NEWS) and rows[0]["about"].startswith("français")
+    assert ask(tv, "follow", id="france24-fr") == {"added": "France 24 français"} and ask(tv, "follow", id="nobody") == {"error": "tv_youtube.bad"}
+    assert ask(tv, "follow", id="france24-fr") == {"error": "tv_youtube.there"} and ask(tv, "follow", id="france24-es")["added"]
+    assert "france24-fr" not in [r["id"] for r in ask(tv, "news")["items"]]
+    first, second = tv.channels("fr-FR", "FR")
+    assert "live_stream?channel=UCCCPCZNChQdGa9EkATeye4g&" in first.url and first.listing == ("FR", "France 24") and not fits(first)
+    assert first.says == ["france 24 français", "france 24"] and second.says == ["france 24 español"]      # one of them is "france 24"
+
+
+def test_what_a_channel_sends_now(tv):
+    assert ask(tv, "add", link="@NASA", name="NASA") == {"added": "NASA"}          # its videos …
+    assert ask(tv, "add", link="https://www.youtube.com/@NASA/live", name="NASA live") == {"added": "NASA live"}        # … and live
+    assert [("live_stream" in c.url) for c in tv.channels("en-US", "US")] == [False, True]
+
+
+def test_the_news_channels():
+    assert len({n[0] for n in NEWS}) == len({n[5] for n in NEWS}) == len(NEWS)
+    assert all(re.fullmatch(r"UC[\w-]{22}", n[5]) and n[3] in LANGUAGES and n[4] and len(n[6]) in (0, 2) for n in NEWS)
 
 
 def test_what_goes_wrong_is_said(tv):

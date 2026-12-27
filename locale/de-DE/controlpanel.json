@@ -12,5 +12,7 @@
  "tv_youtube.bad": "Das ist kein Link zu YouTube.",
  "tv_youtube.no_name": "Gib dem Kanal einen Namen.",
  "tv_youtube.handle": "Der Kanal kann von hier nicht nachgeschlagen werden. Öffne auf YouTube die Kanalbeschreibung, wähle Kanal teilen und dann Kanal-ID kopieren, und füge sie hier ein (sie beginnt mit UC).",
- "tv_youtube.there": "Dem folgst du schon."
+ "tv_youtube.there": "Dem folgst du schon.",
+ "tv_youtube.news": "Nachrichtensender, live",
+ "tv_youtube.follow_it": "Folgen"
 }
