@@ -1,0 +1,16 @@
+{
+ "tv_youtube.title": "YouTube a la tele",
+ "tv_youtube.intro": "Segueix un canal de YouTube com un canal de televisió: els vídeos més nous es veuen un darrere l'altre. Es mostren al reproductor de YouTube, de manera que és YouTube qui decideix sobre els anuncis i veu l'adreça d'internet d'aquest dispositiu. L'Emkay no comprova si els vídeos són adequats per a infants.",
+ "tv_youtube.mine": "Canals que segueixes",
+ "tv_youtube.remove": "Treu",
+ "tv_youtube.follow": "Segueix un canal",
+ "tv_youtube.add": "Afegeix",
+ "tv_youtube.link": "Enllaç",
+ "tv_youtube.link_hint": "El canal, una de les seves llistes o un vídeo que s'emet dia i nit.",
+ "tv_youtube.name": "Nom, tal com el diràs",
+ "tv_youtube.short": "Mostra també vídeos curts (Shorts)",
+ "tv_youtube.bad": "Això no és un enllaç de YouTube.",
+ "tv_youtube.no_name": "Posa un nom al canal.",
+ "tv_youtube.handle": "Des d'aquí no es pot buscar el canal. A YouTube, obre la descripció del canal, tria Comparteix el canal i després Copia l'ID del canal, i enganxa'l aquí (comença per UC).",
+ "tv_youtube.there": "Aquest ja el segueixes."
+}

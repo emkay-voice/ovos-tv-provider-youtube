@@ -1,0 +1,16 @@
+{
+ "tv_youtube.title": "YouTube na tele",
+ "tv_youtube.intro": "Segue unha canle de YouTube coma unha canle de televisión: os vídeos máis novos vense un tras outro. Amósanse no reprodutor de YouTube, así que é YouTube quen decide sobre os anuncios e ve o enderezo de internet deste dispositivo. Emkay non comproba se os vídeos son axeitados para nenos.",
+ "tv_youtube.mine": "Canles que segues",
+ "tv_youtube.remove": "Quitar",
+ "tv_youtube.follow": "Seguir unha canle",
+ "tv_youtube.add": "Engadir",
+ "tv_youtube.link": "Ligazón",
+ "tv_youtube.link_hint": "A canle, unha das súas listas ou un vídeo que se emite día e noite.",
+ "tv_youtube.name": "Nome, tal como o dirás",
+ "tv_youtube.short": "Amosar tamén vídeos curtos (Shorts)",
+ "tv_youtube.bad": "Iso non é unha ligazón de YouTube.",
+ "tv_youtube.no_name": "Ponlle un nome á canle.",
+ "tv_youtube.handle": "Desde aquí non se pode buscar a canle. En YouTube, abre a descrición da canle, escolle Compartir canle e logo Copiar ID da canle, e pégao aquí (comeza por UC).",
+ "tv_youtube.there": "Esa xa a segues."
+}

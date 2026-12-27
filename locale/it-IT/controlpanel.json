@@ -1,0 +1,16 @@
+{
+ "tv_youtube.title": "YouTube in tv",
+ "tv_youtube.intro": "Segui un canale YouTube come un canale tv: i video più recenti vanno uno dopo l'altro. Sono mostrati nel lettore di YouTube, quindi è YouTube a decidere sulla pubblicità e a vedere l'indirizzo internet di questo dispositivo. Emkay non controlla se i video sono adatti ai bambini.",
+ "tv_youtube.mine": "Canali che segui",
+ "tv_youtube.remove": "Togli",
+ "tv_youtube.follow": "Segui un canale",
+ "tv_youtube.add": "Aggiungi",
+ "tv_youtube.link": "Link",
+ "tv_youtube.link_hint": "Il canale, una sua playlist o un video trasmesso giorno e notte.",
+ "tv_youtube.name": "Nome, come lo dirai",
+ "tv_youtube.short": "Mostra anche i video brevi (Shorts)",
+ "tv_youtube.bad": "Questo non è un link di YouTube.",
+ "tv_youtube.no_name": "Dai un nome al canale.",
+ "tv_youtube.handle": "Da qui non si può cercare il canale. Su YouTube apri la descrizione del canale, scegli Condividi canale e poi Copia ID canale, e incollalo qui (inizia con UC).",
+ "tv_youtube.there": "Lo segui già."
+}

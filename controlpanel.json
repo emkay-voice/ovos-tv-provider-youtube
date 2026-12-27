@@ -1,0 +1,65 @@
+{
+ "controlpanel": 1,
+ "id": "tv-youtube",
+ "title": "tv_youtube.title",
+ "group": "screen",
+ "icon": "controlpanel.svg",
+ "bus": "ovos.tv.youtube.",
+ "blocks": [
+  {
+   "type": "text",
+   "text": "tv_youtube.intro"
+  },
+  {
+   "type": "list",
+   "heading": "tv_youtube.mine",
+   "query": "ovos.tv.youtube.list",
+   "key": "id",
+   "title": "{name}",
+   "actions": [
+    {
+     "label": "tv_youtube.remove",
+     "send": "ovos.tv.youtube.remove"
+    }
+   ]
+  },
+  {
+   "type": "form",
+   "heading": "tv_youtube.follow",
+   "save": {
+    "send": "ovos.tv.youtube.add",
+    "label": "tv_youtube.add"
+   },
+   "fields": [
+    {
+     "name": "link",
+     "label": "tv_youtube.link",
+     "type": "text",
+     "required": true,
+     "hint": "tv_youtube.link_hint"
+    },
+    {
+     "name": "name",
+     "label": "tv_youtube.name",
+     "type": "text",
+     "required": true
+    }
+   ]
+  },
+  {
+   "type": "form",
+   "query": "ovos.tv.youtube.settings",
+   "save": {
+    "send": "ovos.tv.youtube.save"
+   },
+   "fields": [
+    {
+     "name": "short",
+     "label": "tv_youtube.short",
+     "type": "checkbox",
+     "default": false
+    }
+   ]
+  }
+ ]
+}

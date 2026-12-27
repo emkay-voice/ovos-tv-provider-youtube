@@ -1,0 +1,39 @@
+# The bus messages this repo sends and hears – read by the Emkay technical manual
+# (emkay.ai/technical-manual), format: github.com/emkay-voice/design/blob/main/guide/bus.md
+
+listens:
+  ovos.tv.youtube.list:
+    does: 'control panel: the channels the user follows'
+    group: read
+    reply: '{items: [{id, name}]}'
+  ovos.tv.youtube.add:
+    does: 'control panel: follows a channel, a playlist or a video'
+    group: admin
+    data:
+      link: its address, @name or channel ID
+      name: what to call it
+    reply: '{added: its name} or {error: a label of the page}'
+  ovos.tv.youtube.remove:
+    does: 'control panel: stops following one'
+    group: admin
+    data:
+      id: the channel
+    reply: '{removed}'
+  ovos.tv.youtube.settings:
+    does: 'control panel: whether short videos are shown too'
+    group: read
+    reply: '{short}'
+  ovos.tv.youtube.save:
+    does: 'control panel: saves it'
+    group: admin
+    data:
+      short: true or false
+    reply: '{saved}'
+  ovos.local_only.changed:
+    does: asks YouTube nothing while the device keeps to itself
+    data:
+      enabled: true or false
+  ovos.local_only.status.response:
+    does: the same, when somebody asks for the status
+    data:
+      enabled: true or false

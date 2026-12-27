@@ -1,0 +1,16 @@
+{
+ "tv_youtube.title": "YouTube na televisão",
+ "tv_youtube.intro": "Segue um canal do YouTube como um canal de televisão: os vídeos mais recentes passam uns a seguir aos outros. São mostrados no leitor do próprio YouTube, por isso é o YouTube que decide sobre a publicidade e vê o endereço de internet deste dispositivo. O Emkay não verifica se os vídeos são adequados a crianças.",
+ "tv_youtube.mine": "Canais que segues",
+ "tv_youtube.remove": "Tirar",
+ "tv_youtube.follow": "Seguir um canal",
+ "tv_youtube.add": "Acrescentar",
+ "tv_youtube.link": "Ligação",
+ "tv_youtube.link_hint": "O canal, uma das suas listas ou um vídeo transmitido dia e noite.",
+ "tv_youtube.name": "Nome, como o vais dizer",
+ "tv_youtube.short": "Mostrar também vídeos curtos (Shorts)",
+ "tv_youtube.bad": "Isso não é uma ligação do YouTube.",
+ "tv_youtube.no_name": "Dá um nome ao canal.",
+ "tv_youtube.handle": "Daqui não é possível procurar o canal. No YouTube, abre a descrição do canal, escolhe Partilhar canal e depois Copiar ID do canal, e cola-o aqui (começa por UC).",
+ "tv_youtube.there": "Esse já segues."
+}

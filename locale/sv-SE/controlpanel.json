@@ -1,0 +1,16 @@
+{
+ "tv_youtube.title": "Youtube på teve",
+ "tv_youtube.intro": "Följ en Youtube-kanal som en tevekanal: de nyaste videorna går efter varandra. De visas i Youtubes egen spelare, så det är Youtube som bestämmer över reklamen och ser enhetens internetadress. Emkay kontrollerar inte om videorna passar för barn.",
+ "tv_youtube.mine": "Kanaler du följer",
+ "tv_youtube.remove": "Ta bort",
+ "tv_youtube.follow": "Följ en kanal",
+ "tv_youtube.add": "Lägg till",
+ "tv_youtube.link": "Länk",
+ "tv_youtube.link_hint": "Kanalen, en av dess spellistor eller en video som sänds dygnet runt.",
+ "tv_youtube.name": "Namn, som du vill säga det",
+ "tv_youtube.short": "Visa även korta videor (Shorts)",
+ "tv_youtube.bad": "Det är ingen länk till Youtube.",
+ "tv_youtube.no_name": "Ge kanalen ett namn.",
+ "tv_youtube.handle": "Kanalen kan inte slås upp härifrån. Öppna kanalens beskrivning på Youtube, välj Dela kanal och sedan Kopiera kanal-id, och klistra in det här (det börjar med UC).",
+ "tv_youtube.there": "Den följer du redan."
+}

@@ -1,0 +1,61 @@
+# <img src='https://raw.githubusercontent.com/emkay-voice/ovos-tv-provider-youtube/main/icon.png' card_color='#5E35B1' width='50' height='50' style='vertical-align:bottom'/> YouTube on TV
+
+Follow a YouTube channel as a television channel: its newest videos play one after the other, and you change channel by
+voice. A provider for [ovos-skill-tv](https://github.com/emkay-voice/ovos-skill-tv). Made for [Emkay](https://emkay.ai), works on any
+OpenVoiceOS with a screen that shows web pages.
+
+This is an alpha.
+
+## Follow a channel
+
+There are no channels to begin with. Add one in the control panel (YouTube on TV) with a link and the name you want to say:
+
+| Link | You get |
+|---|---|
+| a channel: `youtube.com/@name`, or its ID (`UC…`) | its newest videos, one after the other |
+| a playlist | the playlist |
+| a video | that one, for a broadcast that goes on day and night |
+
+Then say "show *name*", "next channel" or "stop".
+
+**In a browser, as Emkay on a phone,** the `@name` can't be looked up, since YouTube doesn't let other pages read it. Use the channel's
+ID: open the channel's description on YouTube, choose *Share channel*, then *Copy channel ID*. On Emkay Home and other devices the
+`@name` is enough.
+
+Short videos (Shorts) are left out, unless you ask for them on the same page.
+
+## Why it is made like this
+
+YouTube offers its player for other pages, and that is what you see, with nothing on top of it and nothing taken out: YouTube's
+terms don't allow its videos to be shown in other ways. So
+
+- **YouTube decides about adverts**, and about which videos may be shown on other pages. One that may not says so in the player.
+- **You change channel by voice**, since the television's own buttons can't be on top of the player.
+- **There is no programme** to ask for: a channel begins with the newest video each time.
+
+**Children:** Emkay doesn't check whether the videos suit children, and the player can suggest others. For something chosen by
+hand, there is [Archive TV](https://github.com/emkay-voice/ovos-tv-provider-archive).
+
+## Privacy
+
+The player is YouTube's own page without cookies until something plays (`youtube-nocookie.com`). YouTube sees the device's
+internet address and what is played. Nothing is asked before you turn on a channel, except when you add an `@name`. When Emkay keeps to
+the device ("local only"), the television stays off.
+
+## Languages
+
+The control panel's page is in the same 14 languages as the television. Everything except English and Danish is machine translated and
+not checked by native speakers – corrections are very welcome.
+
+## Tags
+
+#television #youtube #video #emkay
+
+## Questions and ideas
+
+Ask or share an idea in [Store & Skills](https://github.com/orgs/emkay-voice/discussions/categories/store-skills) in Emkay's discussions – reading needs no account. Something that doesn't work goes in this repo's [issues](https://github.com/emkay-voice/ovos-tv-provider-youtube/issues).
+
+## License
+
+Apache-2.0. Made by [emkay-voice](https://github.com/emkay-voice), maintained by Andreas Lorensen. That is the provider; the videos
+belong to those who made them. It is not made by or connected with YouTube, whose name is only used to say what it works with.

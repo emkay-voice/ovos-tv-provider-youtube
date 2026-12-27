@@ -1,0 +1,16 @@
+{
+ "tv_youtube.title": "YouTube à la télé",
+ "tv_youtube.intro": "Suis une chaîne YouTube comme une chaîne de télé : ses dernières vidéos passent l'une après l'autre. Elles sont montrées dans le lecteur de YouTube, c'est donc YouTube qui décide des publicités et voit l'adresse internet de cet appareil. Emkay ne vérifie pas si les vidéos conviennent aux enfants.",
+ "tv_youtube.mine": "Chaînes que tu suis",
+ "tv_youtube.remove": "Retirer",
+ "tv_youtube.follow": "Suivre une chaîne",
+ "tv_youtube.add": "Ajouter",
+ "tv_youtube.link": "Lien",
+ "tv_youtube.link_hint": "La chaîne, une de ses playlists ou une vidéo diffusée jour et nuit.",
+ "tv_youtube.name": "Nom, comme tu le diras",
+ "tv_youtube.short": "Montrer aussi les vidéos courtes (Shorts)",
+ "tv_youtube.bad": "Ce n'est pas un lien YouTube.",
+ "tv_youtube.no_name": "Donne un nom à la chaîne.",
+ "tv_youtube.handle": "La chaîne ne peut pas être cherchée d'ici. Sur YouTube, ouvre la description de la chaîne, choisis Partager la chaîne puis Copier l'ID de la chaîne, et colle-le ici (il commence par UC).",
+ "tv_youtube.there": "Tu la suis déjà."
+}

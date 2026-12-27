@@ -1,0 +1,47 @@
+[build-system]
+requires = ["setuptools>=64"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ovos-tv-provider-youtube"
+version = "0.1.0a1"
+description = "YouTube channels as television channels for ovos-skill-tv: follow a channel, and its newest videos play one after the other, in YouTube's own player."
+readme = "README.md"
+license = {text = "Apache-2.0"}
+authors = [{name = "emkay-voice"}]
+maintainers = [{name = "Andreas Lorensen"}]
+requires-python = ">=3.10"
+keywords = ["ovos", "openvoiceos", "plugin", "television provider", "assistant", "television", "youtube", "video", "emkay"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "License :: OSI Approved :: Apache Software License",
+    "Intended Audience :: End Users/Desktop",
+    "Programming Language :: Python :: 3",
+    "Topic :: Multimedia :: Video",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+]
+dependencies = [
+    "ovos-skill-tv>=0.1.0a6",
+    "requests",
+]
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[project.urls]
+Homepage = "https://github.com/emkay-voice/ovos-tv-provider-youtube"
+Issues = "https://github.com/emkay-voice/ovos-tv-provider-youtube/issues"
+Emkay = "https://github.com/emkay-voice/emkay"
+Icon = "https://raw.githubusercontent.com/emkay-voice/ovos-tv-provider-youtube/main/icon.png"
+
+[project.entry-points."ovos.tv.provider"]
+youtube = "ovos_tv_provider_youtube:YouTubeProvider"
+
+[tool.setuptools]
+packages = ["ovos_tv_provider_youtube"]
+
+[tool.setuptools.package-dir]
+ovos_tv_provider_youtube = ""
+
+[tool.setuptools.package-data]
+ovos_tv_provider_youtube = ["locale/**/*", "*.html", "*.json", "*.png", "*.svg"]

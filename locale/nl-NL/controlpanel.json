@@ -1,0 +1,16 @@
+{
+ "tv_youtube.title": "YouTube op tv",
+ "tv_youtube.intro": "Volg een YouTube-kanaal als een tv-zender: de nieuwste video's spelen na elkaar. Ze worden in de speler van YouTube zelf getoond, dus YouTube beslist over reclame en ziet het internetadres van dit apparaat. Emkay controleert niet of de video's geschikt zijn voor kinderen.",
+ "tv_youtube.mine": "Kanalen die je volgt",
+ "tv_youtube.remove": "Verwijderen",
+ "tv_youtube.follow": "Een kanaal volgen",
+ "tv_youtube.add": "Toevoegen",
+ "tv_youtube.link": "Link",
+ "tv_youtube.link_hint": "Het kanaal, een van de afspeellijsten of een video die dag en nacht wordt uitgezonden.",
+ "tv_youtube.name": "Naam, zoals je die zegt",
+ "tv_youtube.short": "Ook korte video's tonen (Shorts)",
+ "tv_youtube.bad": "Dat is geen link naar YouTube.",
+ "tv_youtube.no_name": "Geef het kanaal een naam.",
+ "tv_youtube.handle": "Het kanaal kan hier niet worden opgezocht. Open op YouTube de beschrijving van het kanaal, kies Kanaal delen en dan Kanaal-ID kopiëren, en plak die hier (begint met UC).",
+ "tv_youtube.there": "Die volg je al."
+}

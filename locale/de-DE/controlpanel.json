@@ -1,0 +1,16 @@
+{
+ "tv_youtube.title": "YouTube im Fernseher",
+ "tv_youtube.intro": "Folge einem YouTube-Kanal wie einem Fernsehsender: Die neuesten Videos laufen nacheinander. Sie werden in YouTubes eigenem Player gezeigt, also entscheidet YouTube über Werbung und sieht die Internetadresse dieses Geräts. Emkay prüft nicht, ob die Videos für Kinder geeignet sind.",
+ "tv_youtube.mine": "Kanäle, denen du folgst",
+ "tv_youtube.remove": "Entfernen",
+ "tv_youtube.follow": "Einem Kanal folgen",
+ "tv_youtube.add": "Hinzufügen",
+ "tv_youtube.link": "Link",
+ "tv_youtube.link_hint": "Der Kanal, eine seiner Playlists oder ein Video, das rund um die Uhr läuft.",
+ "tv_youtube.name": "Name, wie du ihn sagen willst",
+ "tv_youtube.short": "Auch kurze Videos zeigen (Shorts)",
+ "tv_youtube.bad": "Das ist kein Link zu YouTube.",
+ "tv_youtube.no_name": "Gib dem Kanal einen Namen.",
+ "tv_youtube.handle": "Der Kanal kann von hier nicht nachgeschlagen werden. Öffne auf YouTube die Kanalbeschreibung, wähle Kanal teilen und dann Kanal-ID kopieren, und füge sie hier ein (sie beginnt mit UC).",
+ "tv_youtube.there": "Dem folgst du schon."
+}

@@ -1,0 +1,16 @@
+{
+ "tv_youtube.title": "YouTube telebistan",
+ "tv_youtube.intro": "Jarraitu YouTubeko kanal bat telebistako kanal bat bezala: bideo berrienak bata bestearen atzetik ikusten dira. YouTuberen erreproduzigailuan erakusten dira, beraz, YouTubek erabakitzen du iragarkiei buruz, eta gailu honen internet helbidea ikusten du. Emkayk ez du egiaztatzen bideoak haurrentzat egokiak diren.",
+ "tv_youtube.mine": "Jarraitzen dituzun kanalak",
+ "tv_youtube.remove": "Kendu",
+ "tv_youtube.follow": "Jarraitu kanal bat",
+ "tv_youtube.add": "Gehitu",
+ "tv_youtube.link": "Esteka",
+ "tv_youtube.link_hint": "Kanala, haren zerrenda bat edo egun eta gau ematen den bideo bat.",
+ "tv_youtube.name": "Izena, esango duzun bezala",
+ "tv_youtube.short": "Erakutsi bideo laburrak ere (Shorts)",
+ "tv_youtube.bad": "Hori ez da YouTubeko esteka bat.",
+ "tv_youtube.no_name": "Jarri izen bat kanalari.",
+ "tv_youtube.handle": "Hemendik ezin da kanala bilatu. YouTuben, ireki kanalaren deskribapena, aukeratu kanala partekatzea eta gero kanalaren IDa kopiatzea, eta itsatsi hemen (UC da hasiera).",
+ "tv_youtube.there": "Hori dagoeneko jarraitzen duzu."
+}

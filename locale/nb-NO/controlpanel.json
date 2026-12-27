@@ -1,0 +1,16 @@
+{
+ "tv_youtube.title": "YouTube på tv",
+ "tv_youtube.intro": "Følg en YouTube-kanal som en tv-kanal: de nyeste videoene går etter hverandre. De vises i YouTubes egen avspiller, så det er YouTube som bestemmer over reklame og ser internettadressen til enheten. Emkay sjekker ikke om videoene passer for barn.",
+ "tv_youtube.mine": "Kanaler du følger",
+ "tv_youtube.remove": "Fjern",
+ "tv_youtube.follow": "Følg en kanal",
+ "tv_youtube.add": "Legg til",
+ "tv_youtube.link": "Lenke",
+ "tv_youtube.link_hint": "Kanalen, en av spillelistene eller en video som sendes døgnet rundt.",
+ "tv_youtube.name": "Navn, slik du vil si det",
+ "tv_youtube.short": "Vis også korte videoer (Shorts)",
+ "tv_youtube.bad": "Det er ikke en lenke til YouTube.",
+ "tv_youtube.no_name": "Gi kanalen et navn.",
+ "tv_youtube.handle": "Kanalen kan ikke slås opp herfra. Åpne kanalbeskrivelsen på YouTube, velg Del kanal og så Kopier kanal-ID, og lim den inn her (den begynner med UC).",
+ "tv_youtube.there": "Den følger du allerede."
+}

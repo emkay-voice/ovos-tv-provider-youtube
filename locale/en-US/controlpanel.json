@@ -1,0 +1,16 @@
+{
+ "tv_youtube.title": "YouTube on TV",
+ "tv_youtube.intro": "Follow a YouTube channel as a TV channel: its newest videos play one after the other. They are shown in YouTube's own player, so YouTube decides about adverts and sees this device's internet address. Emkay does not check whether the videos suit children.",
+ "tv_youtube.mine": "Channels you follow",
+ "tv_youtube.remove": "Remove",
+ "tv_youtube.follow": "Follow a channel",
+ "tv_youtube.add": "Add",
+ "tv_youtube.link": "Link",
+ "tv_youtube.link_hint": "The channel, one of its playlists, or a video that is sent day and night.",
+ "tv_youtube.name": "Name, as you will say it",
+ "tv_youtube.short": "Also show short videos (Shorts)",
+ "tv_youtube.bad": "That is not a link to YouTube.",
+ "tv_youtube.no_name": "Give the channel a name.",
+ "tv_youtube.handle": "The channel can't be looked up from here. On YouTube, open the channel's description, choose Share channel, then Copy channel ID, and paste that (it begins with UC).",
+ "tv_youtube.there": "You follow that one already."
+}
