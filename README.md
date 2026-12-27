@@ -47,6 +47,7 @@ terms don't allow its videos to be shown in other ways. So
 
 - **YouTube decides about adverts**, and about which videos may be shown on other pages. One that may not says so in the player.
 - **You change channel by voice**, since the television's own buttons can't be on top of the player.
+- **It stays on this screen.** The player is a web page, so it can't be sent to a television in another room as an ordinary stream can.
 - **There is no programme** to ask for: a channel begins with the newest video each time.
 
 **Children:** Emkay doesn't check whether the videos suit children, and the player can suggest others. For something chosen by
