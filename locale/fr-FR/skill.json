@@ -1,0 +1,19 @@
+{
+ "skill_id": "ovos-tv-provider-youtube.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-tv-provider-youtube",
+ "package_name": "ovos-tv-provider-youtube",
+ "pip_spec": "ovos-tv-provider-youtube",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "YouTube",
+ "description": "Les chaînes YouTube que tu suis, et l’info en direct comme France 24 et Al Jazeera, dans le lecteur de YouTube.",
+ "examples": [
+  "mets Al Jazeera"
+ ],
+ "tags": [
+  "emkay",
+  "television",
+  "tv guide"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-tv-provider-youtube/main/icon.png"
+}

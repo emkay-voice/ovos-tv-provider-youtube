@@ -1,0 +1,19 @@
+{
+ "skill_id": "ovos-tv-provider-youtube.emkay-voice",
+ "source": "https://github.com/emkay-voice/ovos-tv-provider-youtube",
+ "package_name": "ovos-tv-provider-youtube",
+ "pip_spec": "ovos-tv-provider-youtube",
+ "license": "Apache-2.0",
+ "author": "emkay-voice",
+ "name": "YouTube",
+ "description": "YouTube-kanalen die je volgt, en live nieuws zoals France 24 en Al Jazeera, in de speler van YouTube.",
+ "examples": [
+  "speel Al Jazeera af"
+ ],
+ "tags": [
+  "emkay",
+  "television",
+  "tv guide"
+ ],
+ "icon": "https://raw.githubusercontent.com/emkay-voice/ovos-tv-provider-youtube/main/icon.png"
+}
