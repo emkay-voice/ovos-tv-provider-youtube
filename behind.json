@@ -1,0 +1,13 @@
+{
+"france24": {"owner": "state", "paid_by": ["state"], "paid_from": "FR", "behind_source": "https://statemediamonitor.com/2026/09/france-medias-monde-fmm/"},
+"aljazeera": {"owner": "Al Jazeera Media Network", "paid_by": ["state", "ads"], "paid_from": "QA", "behind_source": "https://statemediamonitor.com/?p=1122"},
+"dw": {"owner": "public", "paid_by": ["state"], "paid_from": "DE", "behind_source": "https://statemediamonitor.com/2026/09/ard/"},
+"euronews": {"owner": "Alpac Capital", "paid_by": ["ads", "international"], "paid_from": "EU", "behind_source": "https://rawdispatch.eu/business/did-euronews-just-turn-a-profit"},
+"rtve": {"owner": "state", "paid_by": ["state"], "paid_from": "ES", "behind_source": "https://statemediamonitor.com/2026/09/corporacion-de-radio-y-television-espanola-rtve/"},
+"nhk": {"owner": "public", "paid_by": ["licence", "state"], "paid_from": "JP", "behind_source": "https://statemediamonitor.com/2026/08/japan-broadcasting-corporation-nhk/"},
+"cna": {"owner": "state", "paid_by": ["state", "ads"], "paid_from": "SG", "behind_source": "https://statemediamonitor.com/2026/08/mediacorp/"},
+"abc": {"owner": "public", "paid_by": ["state"], "paid_from": "AU", "behind_source": "https://statemediamonitor.com/2026/06/australian-broadcasting-corporation-abc/"},
+"cbc": {"owner": "public", "paid_by": ["state", "ads"], "paid_from": "CA", "behind_source": "https://statemediamonitor.com/2026/06/canadian-broadcasting-corporation-radio-canada-cbc/"},
+"trt": {"owner": "public", "paid_by": ["licence", "ads"], "paid_from": "TR", "behind_source": "https://statemediamonitor.com/2026/10/turkish-radio-and-television-trt/"},
+"nasa": {"owner": "state", "paid_by": ["state"], "paid_from": "US", "behind_source": "https://www.nasa.gov/ocfo-appropriations/"}
+}

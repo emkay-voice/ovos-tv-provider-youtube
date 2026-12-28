@@ -19,6 +19,7 @@ import logging
 import re
 from pathlib import Path
 
+from ovos_media_provider_tv.behind import about
 from ovos_media_provider_tv.own import slug
 from ovos_media_provider_tv.provider import PLAYER, Channel, TVProvider
 
@@ -56,6 +57,8 @@ NEWS = (
 MANY = {"nasa"}
 #: {the first part of the id: {language or "": what else it may be heard as}}: "Frankrig 24" for France 24 in Danish
 NAMES = json.loads((Path(__file__).parent / "names.json").read_text(encoding="utf-8"))
+#: {the first part of the id: who owns it and who pays for it, and where that is read}, as Channel has it
+BEHIND = {k: {**v, "paid_by": tuple(v["paid_by"])} for k, v in json.loads((Path(__file__).parent / "behind.json").read_text(encoding="utf-8")).items()}
 #: so many names a channel may have: the device has to learn each of them in every sentence
 NAMES_MOST = 6
 LANGUAGES = {"en": "English", "fr": "français", "es": "español", "ar": "العربية", "de": "Deutsch", "it": "italiano", "pt": "português"}
@@ -156,7 +159,7 @@ class YouTubeProvider(TVProvider):
             out.append(Channel(id=c["id"], name=c["name"], kind=PLAYER, sender=known[4] if known else "YouTube",
                                why="Shown in the player YouTube offers for other pages; the user chose the channel",
                                says=[said(c["name"]), *more], url=address(c["kind"], c["yt"], bool(self.settings.get("short"))),
-                               site="https://www.youtube.com", listing=known[6] if known else ()))
+                               site="https://www.youtube.com", listing=known[6] if known else (), **(BEHIND[known[0].partition("-")[0]] if known else {})))
         return out
 
     # -- its page in the control panel --------------------------------------------------
@@ -199,7 +202,11 @@ class YouTubeProvider(TVProvider):
         mine = {(c["yt"], c["kind"]) for c in self._mine()}
         rows = [n for n in NEWS if not {(n[5], "live"), (n[5], "lives")} & mine]
         rows.sort(key=lambda n: n[3] != self._lang[:2])
-        self.bus.emit(message.response({"items": [{"id": n[0], "name": n[1], "about": f"{LANGUAGES[n[3]]} · {n[4]}"} for n in rows]}))
+        self.bus.emit(message.response({"items": [{"id": n[0], "name": n[1], "about": f"{LANGUAGES[n[3]]} · {about(self._news(n), self._lang)}"} for n in rows]}))
+
+    @staticmethod
+    def _news(n):
+        return Channel(id=n[0], name=n[1], kind=PLAYER, sender=n[4], why="", **BEHIND[n[0].partition("-")[0]])
 
     def panel_follow(self, message):
         found = next((n for n in NEWS if n[0] == (message.data or {}).get("id")), None)

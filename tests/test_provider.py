@@ -8,7 +8,7 @@ from ovos_bus_client.message import Message
 from ovos_media_provider_tv.provider import fits
 from ovos_utils.fakebus import FakeBus
 
-from ovos_tv_provider_youtube import LANGUAGES, NAMES, NAMES_MOST, NEWS, YouTubeProvider, address, link_of, said
+from ovos_tv_provider_youtube import BEHIND, LANGUAGES, NAMES, NAMES_MOST, NEWS, YouTubeProvider, address, link_of, said
 
 ROOT = Path(__file__).resolve().parents[1]
 NASA = "UCLA_DiR1FfKNvjuUpBHmylQ"
@@ -103,6 +103,16 @@ def test_names_are_few_and_plain():
     for by_lang in NAMES.values():
         assert all(n == said(n) for names in by_lang.values() for n in names)
         assert all(len(names) + len(by_lang.get("", [])) <= NAMES_MOST - 2 for lang, names in by_lang.items() if lang)
+
+
+def test_who_is_behind_them(tv):
+    """Every one of them, with the page it is read at."""
+    assert {n[0].partition("-")[0] for n in NEWS} == set(BEHIND) and all(b["behind_source"].startswith("https://") and b["paid_by"] for b in BEHIND.values())
+    ask(tv, "follow", id="aljazeera-en"), ask(tv, "add", link=NASA, name="Mine")
+    known, mine = tv.channels("en-US", "US")
+    assert not fits(known) and known.paid_from == "QA" and known.paid_by[0] == "state" and not mine.owner
+    assert "Funding: the state (Singapore)" not in next(r["about"] for r in ask(tv, "news")["items"] if r["id"] == "cna")
+    assert "Owner: the state (Singapore)" in next(r["about"] for r in ask(tv, "news")["items"] if r["id"] == "cna")
 
 
 def test_the_news_channels():

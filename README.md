@@ -22,6 +22,11 @@ There are no channels to begin with. You choose them in the control panel (YouTu
 | German, Italian, Portuguese | Euronews |
 | Arabic | France 24, DW |
 
+**Who is behind them** stands at each one in the control panel, who owns it and who pays for it, and you can ask: "who is behind Al
+Jazeera?" It is told the same way for all, and says nothing of who is good or bad. The facts are in
+[behind.json](behind.json), with the page each is from, most of them [State Media Monitor](https://statemediamonitor.com).
+Al Jazeera's network says that it isn't owned by the state of Qatar, and State Media Monitor says that it is, so there the owner is the network.
+
 **NASA** has no single programme round the clock. Two of its broadcasts from the space station go on for weeks at a time, and launches,
 spacewalks and news conferences come besides. You see the newest one first, and when it isn't live any more, the recording of it.
 The space station's cameras can show a blue screen while it changes satellites. For NASA's newest videos instead, add the channel with
