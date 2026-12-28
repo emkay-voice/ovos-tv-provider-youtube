@@ -61,6 +61,41 @@ ID: open the channel's description on YouTube, choose *Share channel*, then *Cop
 
 Short videos (Shorts) are left out, unless you ask for them on the same page.
 
+## Without the control panel
+
+This provider's settings are in the television skill's file, `~/.config/mycroft/skills/ovos-skill-tv.emkay-voice/settings.json`,
+under `providers` → `youtube`:
+
+| Setting | Default | What it does |
+|---|---|---|
+| `channels` | `[]` | The channels you follow: `{"id": …, "name": …, "kind": …, "yt": …}`. `id` is a short name of your own, different for each, and `name` is what you say. `kind` is `"channel"`, `"live"` (what the channel sends right now), `"list"` or `"video"`, and `yt` is YouTube's ID for it: `UC…` for the first two. `says` is a list of what else it may be called, and can be left out |
+| `short` | `false` | Also show short videos (Shorts) |
+
+For example, to follow NASA:
+
+```json
+{
+  "providers": {
+    "youtube": {
+      "channels": [
+        {
+          "id": "nasa",
+          "name": "NASA",
+          "kind": "channel",
+          "yt": "UCLA_DiR1FfKNvjuUpBHmylQ"
+        }
+      ]
+    }
+  }
+}
+```
+
+OpenVoiceOS makes the file the first time the skill runs: add your lines inside its `{ }` and keep the rest. If there already is
+a `providers` part, put this provider's part inside it. Restart OpenVoiceOS afterwards.
+
+More IDs are in the table above. To turn the provider off, write its name in the skill's own `off`:
+[ovos-skill-tv](https://github.com/emkay-voice/ovos-skill-tv#without-the-control-panel).
+
 ## Why it is made like this
 
 YouTube offers its player for other pages, and that is what you see, with nothing on top of it and nothing taken out: YouTube's
