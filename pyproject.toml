@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-tv-provider-youtube"
-version = "0.1.0a3"
-description = "YouTube channels as television channels for ovos-skill-tv: follow a channel, and its newest videos play one after the other, in YouTube's own player."
+version = "0.1.0a4"
+description = "YouTube channels as television channels for ovos-media-provider-tv: follow a channel, and its newest videos play one after the other, in YouTube's own player."
 readme = "README.md"
 license = {text = "Apache-2.0"}
 authors = [{name = "emkay-voice"}]
@@ -21,7 +21,7 @@ classifiers = [
     "Topic :: Multimedia :: Sound/Audio :: Speech",
 ]
 dependencies = [
-    "ovos-skill-tv>=0.1.0a13",
+    "ovos-media-provider-tv>=0.1.0a1",
     "requests",
 ]
 

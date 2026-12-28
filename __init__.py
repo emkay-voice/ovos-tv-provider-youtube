@@ -12,15 +12,15 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""YouTube channels as television channels for ovos-skill-tv: follow a channel, and its newest videos play one after the
+"""YouTube channels as television channels for ovos-media-provider-tv: follow a channel, and its newest videos play one after the
 other. In YouTube's own player, as YouTube offers it for other pages; nothing is taken out of it. See README.md."""
 import json
 import logging
 import re
 from pathlib import Path
 
-from ovos_skill_tv.own import slug
-from ovos_skill_tv.provider import PLAYER, Channel, TVProvider
+from ovos_media_provider_tv.own import slug
+from ovos_media_provider_tv.provider import PLAYER, Channel, TVProvider
 
 LOG = logging.getLogger(__name__)
 BUS = "ovos.tv.youtube."

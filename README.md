@@ -1,8 +1,10 @@
 # <img src='https://raw.githubusercontent.com/emkay-voice/ovos-tv-provider-youtube/main/icon.png' card_color='#5E35B1' width='50' height='50' style='vertical-align:bottom'/> YouTube on TV
 
 Follow a YouTube channel as a television channel: its newest videos play one after the other, and you change channel by
-voice. A provider for [ovos-skill-tv](https://github.com/emkay-voice/ovos-skill-tv). Made for [Emkay](https://emkay.ai), works on any
+voice. A provider for [ovos-media-provider-tv](https://github.com/emkay-voice/ovos-media-provider-tv). Made for [Emkay](https://emkay.ai), works on any
 OpenVoiceOS with a screen that shows web pages.
+
+"Play …" works with that alone. [ovos-skill-tv](https://github.com/emkay-voice/ovos-skill-tv) adds the rest of a television: "show …", "next channel", what is on, and other rooms.
 
 This is an alpha.
 
@@ -63,7 +65,7 @@ Short videos (Shorts) are left out, unless you ask for them on the same page.
 
 ## Without the control panel
 
-This provider's settings are in the television skill's file, `~/.config/mycroft/skills/ovos-skill-tv.emkay-voice/settings.json`,
+This provider's settings are in the television's file, `~/.config/mycroft/media_providers/tv.json`,
 under `providers` → `youtube`:
 
 | Setting | Default | What it does |
@@ -90,11 +92,11 @@ For example, to follow NASA:
 }
 ```
 
-OpenVoiceOS makes the file the first time the skill runs: add your lines inside its `{ }` and keep the rest. If there already is
+Make the file if it isn't there. If it is, add your lines inside its `{ }` and keep the rest. If there already is
 a `providers` part, put this provider's part inside it. Restart OpenVoiceOS afterwards.
 
-More IDs are in the table above. To turn the provider off, write its name in the skill's own `off`:
-[ovos-skill-tv](https://github.com/emkay-voice/ovos-skill-tv#without-the-control-panel).
+More IDs are in the table above. To turn the provider off, write its name in `off` in the same file:
+[ovos-media-provider-tv](https://github.com/emkay-voice/ovos-media-provider-tv#without-the-control-panel).
 
 ## Why it is made like this
 
