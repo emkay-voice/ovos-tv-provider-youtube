@@ -26,7 +26,7 @@ LOG = logging.getLogger(__name__)
 BUS = "ovos.tv.youtube."
 PLAYER_PAGE = "https://www.youtube-nocookie.com/embed/"
 _ID = r"[A-Za-z0-9_-]"
-#: news channels that send live on YouTube day and night: id, name, what else one may say, language, who sends it, YouTube's
+#: channels that send live on YouTube day and night, news and NASA: id, name, what else one may say, language, who sends it, YouTube's
 #: channel id, and the country whose TV guide has its programmes, with its name there
 NEWS = (
     ("france24-en", "France 24 English", "france 24", "en", "France Médias Monde, France", "UCQfwfsi5VrQ8yKZ-UWmAEFg", ("FR", "France 24 English")),
@@ -50,6 +50,7 @@ NEWS = (
     ("abc-australia", "ABC News Australia", "", "en", "ABC, Australia", "UCVgO39Bk5sMo66-6o6Spn6Q", ()),
     ("cbc-news", "CBC News", "", "en", "CBC, Canada", "UCuFFtHWoLl5fauMMD5Ww2jA", ()),
     ("trt-world", "TRT World", "", "en", "TRT, Türkiye", "UC7fWeaHhqgM4Ry-RMpM2YYw", ()),
+    ("nasa", "NASA", "nasa tv", "en", "NASA, USA", "UCLA_DiR1FfKNvjuUpBHmylQ", ()),
 )
 #: {the first part of the id: {language or "": what else it may be heard as}}: "Frankrig 24" for France 24 in Danish
 NAMES = json.loads((Path(__file__).parent / "names.json").read_text(encoding="utf-8"))
@@ -190,7 +191,7 @@ class YouTubeProvider(TVProvider):
         return {"added": name}
 
     def panel_news(self, message):
-        """The news channels one can follow, those in the user's language first."""
+        """The live channels one can follow, those in the user's language first."""
         mine = {(c["yt"], c["kind"]) for c in self._mine()}
         rows = [n for n in NEWS if (n[5], "live") not in mine]
         rows.sort(key=lambda n: n[3] != self._lang[:2])

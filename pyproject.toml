@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "ovos-tv-provider-youtube"
-version = "0.1.0a4"
+version = "0.1.0a5"
 description = "YouTube channels as television channels for ovos-media-provider-tv: follow a channel, and its newest videos play one after the other, in YouTube's own player."
 readme = "README.md"
 license = {text = "Apache-2.0"}

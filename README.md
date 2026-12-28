@@ -12,17 +12,21 @@ This is an alpha.
 
 There are no channels to begin with. You choose them in the control panel (YouTube on TV).
 
-**News, live.** These send day and night on YouTube, and one press follows them:
+**News and space, live.** These send day and night on YouTube, and one press follows them:
 
 | Language | Channels |
 |---|---|
-| English | France 24, Al Jazeera, DW News, Euronews, NHK World, CNA, ABC News Australia, CBC News, TRT World |
+| English | France 24, Al Jazeera, DW News, Euronews, NHK World, CNA, ABC News Australia, CBC News, TRT World, NASA |
 | French | France 24, Euronews |
 | Spanish | France 24, DW, Euronews, Canal 24 Horas (RTVE) |
 | German, Italian, Portuguese | Euronews |
 | Arabic | France 24, DW |
 
-Many of them are paid for by a state, so who sends it is written at each. Then say "show Al Jazeera", or "what is on France 24
+**NASA** has no single programme round the clock. Two of its broadcasts from the space station go on for weeks at a time, and launches,
+spacewalks and views of the launch pad come beside them (seen on 28 December 2026). YouTube chooses which of them you get. The station's
+cameras can show a blue screen while it changes satellites. For NASA's newest videos instead, add the channel with its link, as below.
+
+Many of the channels are paid for by a state, so who sends it is written at each. Then say "show Al Jazeera", or "what is on France 24
 English?" when a TV guide knows its programmes. If a station stops sending, the player says so.
 
 **Names in your language.** "France 24" is not always written so by a speech recognition that listens for Danish or Spanish. So the
@@ -45,7 +49,7 @@ Some to begin with, if you like. Copy the ID into the link:
 |---|---|
 | TED (talks) | `UCAuUUnT6oDeKwE6v1NGQxug` |
 | TED-Ed (short lessons) | `UCsooa4yRKGN_zEE8iknghZA` |
-| NASA | `UCLA_DiR1FfKNvjuUpBHmylQ` |
+| NASA (its videos) | `UCLA_DiR1FfKNvjuUpBHmylQ` |
 | European Space Agency | `UCIBaDdAbGlFDeS33shmlD0A` |
 | The Royal Institution (science lectures) | `UCYeF244yNGuFefuFKqxIAXw` |
 | Kurzgesagt – In a Nutshell | `UCsXVk37bltHxD1rDPwtNM8Q` |
