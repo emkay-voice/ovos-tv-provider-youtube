@@ -26,6 +26,7 @@ There are no channels to begin with. You choose them in the control panel (YouTu
 Jazeera?" It is told the same way for all, and says nothing of who is good or bad. The facts are in
 [behind.json](behind.json), with the page each is from, most of them [State Media Monitor](https://statemediamonitor.com).
 Al Jazeera's network says that it isn't owned by the state of Qatar, and State Media Monitor says that it is, so there the owner is the network.
+Euronews: the owner and the EU's share, about 16 percent of the income in 2025, can be found. Where the rest comes from we haven't found, and it says so.
 
 **NASA** has no single programme round the clock. Two of its broadcasts from the space station go on for weeks at a time, and launches,
 spacewalks and news conferences come besides. You see the newest one first, and when it isn't live any more, the recording of it.

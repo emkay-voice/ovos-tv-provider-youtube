@@ -2,7 +2,7 @@
 "france24": {"owner": "state", "paid_by": ["state"], "paid_from": "FR", "behind_source": "https://statemediamonitor.com/2026/09/france-medias-monde-fmm/"},
 "aljazeera": {"owner": "Al Jazeera Media Network", "paid_by": ["state", "ads"], "paid_from": "QA", "behind_source": "https://statemediamonitor.com/?p=1122"},
 "dw": {"owner": "public", "paid_by": ["state"], "paid_from": "DE", "behind_source": "https://statemediamonitor.com/2026/09/ard/"},
-"euronews": {"owner": "Alpac Capital", "paid_by": ["ads", "international"], "paid_from": "EU", "behind_source": "https://rawdispatch.eu/business/did-euronews-just-turn-a-profit"},
+"euronews": {"owner": "Alpac Capital", "paid_by": ["international", "unknown"], "paid_from": "EU", "behind_source": "https://rawdispatch.eu/business/did-euronews-just-turn-a-profit"},
 "rtve": {"owner": "state", "paid_by": ["state"], "paid_from": "ES", "behind_source": "https://statemediamonitor.com/2026/09/corporacion-de-radio-y-television-espanola-rtve/"},
 "nhk": {"owner": "public", "paid_by": ["licence", "state"], "paid_from": "JP", "behind_source": "https://statemediamonitor.com/2026/08/japan-broadcasting-corporation-nhk/"},
 "cna": {"owner": "state", "paid_by": ["state", "ads"], "paid_from": "SG", "behind_source": "https://statemediamonitor.com/2026/08/mediacorp/"},

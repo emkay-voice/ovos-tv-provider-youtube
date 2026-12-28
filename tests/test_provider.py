@@ -115,6 +115,11 @@ def test_who_is_behind_them(tv):
     assert "Owner: the state (Singapore)" in next(r["about"] for r in ask(tv, "news")["items"] if r["id"] == "cna")
 
 
+def test_what_we_do_not_know_is_said(tv):
+    about = next(r["about"] for r in ask(tv, "news")["items"] if r["id"] == "euronews-en")
+    assert "European Union" in about and "We lack information" in about and "Funding: advertising" not in about
+
+
 def test_the_news_channels():
     assert len({n[0] for n in NEWS}) == len({n[5] for n in NEWS}) == len(NEWS)
     assert all(re.fullmatch(r"UC[\w-]{22}", n[5]) and n[3] in LANGUAGES and n[4] and len(n[6]) in (0, 2) for n in NEWS)
