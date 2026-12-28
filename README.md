@@ -23,8 +23,13 @@ There are no channels to begin with. You choose them in the control panel (YouTu
 | Arabic | France 24, DW |
 
 **NASA** has no single programme round the clock. Two of its broadcasts from the space station go on for weeks at a time, and launches,
-spacewalks and views of the launch pad come beside them (seen on 28 December 2026). YouTube chooses which of them you get. The station's
-cameras can show a blue screen while it changes satellites. For NASA's newest videos instead, add the channel with its link, as below.
+spacewalks and news conferences come besides. You see the newest one first, and when it isn't live any more, the recording of it.
+The space station's cameras can show a blue screen while it changes satellites. For NASA's newest videos instead, add the channel with
+its link, as below.
+
+**"This video is unavailable"** can come up although the channel is on the air: YouTube's own address for what a channel sends now
+sometimes finds nothing, above all when there is more than one broadcast. It happened to Euronews English and Canal 24 Horas on 28 December
+2026, the day after both had worked. A browser may not look the broadcast up on YouTube, so all one can do is to try again later.
 
 Many of the channels are paid for by a state, so who sends it is written at each. Then say "show Al Jazeera", or "what is on France 24
 English?" when a TV guide knows its programmes. If a station stops sending, the player says so.
@@ -74,7 +79,7 @@ under `providers` → `youtube`:
 
 | Setting | Default | What it does |
 |---|---|---|
-| `channels` | `[]` | The channels you follow: `{"id": …, "name": …, "kind": …, "yt": …}`. `id` is a short name of your own, different for each, and `name` is what you say. `kind` is `"channel"`, `"live"` (what the channel sends right now), `"list"` or `"video"`, and `yt` is YouTube's ID for it: `UC…` for the first two. `says` is a list of what else it may be called, and can be left out |
+| `channels` | `[]` | The channels you follow: `{"id": …, "name": …, "kind": …, "yt": …}`. `id` is a short name of your own, different for each, and `name` is what you say. `kind` is `"channel"`, `"live"` (what the channel sends right now), `"lives"` (its live broadcasts, the newest first), `"list"` or `"video"`, and `yt` is YouTube's ID for it: `UC…` for the first three. `says` is a list of what else it may be called, and can be left out |
 | `short` | `false` | Also show short videos (Shorts) |
 
 For example, to follow NASA:

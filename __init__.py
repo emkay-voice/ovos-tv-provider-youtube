@@ -52,6 +52,8 @@ NEWS = (
     ("trt-world", "TRT World", "", "en", "TRT, Türkiye", "UC7fWeaHhqgM4Ry-RMpM2YYw", ()),
     ("nasa", "NASA", "nasa tv", "en", "NASA, USA", "UCLA_DiR1FfKNvjuUpBHmylQ", ()),
 )
+#: those with more than one broadcast at a time: YouTube's address for "what the channel sends now" then answers that there is no video
+MANY = {"nasa"}
 #: {the first part of the id: {language or "": what else it may be heard as}}: "Frankrig 24" for France 24 in Danish
 NAMES = json.loads((Path(__file__).parent / "names.json").read_text(encoding="utf-8"))
 #: so many names a channel may have: the device has to learn each of them in every sentence
@@ -90,6 +92,8 @@ def address(kind, id_, short=False):
         return f"{PLAYER_PAGE}{id_}?autoplay=1&loop=1&playlist={id_}"
     if kind == "live":                            # YouTube finds what the channel sends now; the video's own id changes
         return f"{PLAYER_PAGE}live_stream?channel={id_}&autoplay=1"
+    if kind == "lives":                           # its live broadcasts, the newest first
+        id_ = "UULV" + id_[2:]
     if kind == "channel":
         id_ = ("UU" if short else "UULF") + id_[2:]
     return f"{PLAYER_PAGE}videoseries?list={id_}&autoplay=1&loop=1"
@@ -193,13 +197,13 @@ class YouTubeProvider(TVProvider):
     def panel_news(self, message):
         """The live channels one can follow, those in the user's language first."""
         mine = {(c["yt"], c["kind"]) for c in self._mine()}
-        rows = [n for n in NEWS if (n[5], "live") not in mine]
+        rows = [n for n in NEWS if not {(n[5], "live"), (n[5], "lives")} & mine]
         rows.sort(key=lambda n: n[3] != self._lang[:2])
         self.bus.emit(message.response({"items": [{"id": n[0], "name": n[1], "about": f"{LANGUAGES[n[3]]} · {n[4]}"} for n in rows]}))
 
     def panel_follow(self, message):
         found = next((n for n in NEWS if n[0] == (message.data or {}).get("id")), None)
-        self.bus.emit(message.response(self._follow(found[1], "live", found[5], news=found[0]) if found else {"error": "tv_youtube.bad"}))
+        self.bus.emit(message.response(self._follow(found[1], "lives" if found[0] in MANY else "live", found[5], news=found[0]) if found else {"error": "tv_youtube.bad"}))
 
     @staticmethod
     def _look_up(page):

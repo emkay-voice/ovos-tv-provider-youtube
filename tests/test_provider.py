@@ -68,6 +68,8 @@ def test_a_news_channel_is_followed_with_one_press(tv):
     assert ask(tv, "follow", id="france24-fr") == {"error": "tv_youtube.there"} and ask(tv, "follow", id="france24-es")["added"]
     assert "france24-fr" not in [r["id"] for r in ask(tv, "news")["items"]]
     first, second = tv.channels("fr-FR", "FR")
+    assert ask(tv, "follow", id="nasa") == {"added": "NASA"} and "nasa" not in [r["id"] for r in ask(tv, "news")["items"]]
+    assert "videoseries?list=UULVLA_DiR1FfKNvjuUpBHmylQ&" in tv.channels("fr-FR", "FR")[2].url           # more than one at a time
     assert "live_stream?channel=UCCCPCZNChQdGa9EkATeye4g&" in first.url and first.listing == ("FR", "France 24") and not fits(first)
     assert first.says == ["france 24 français", "france 24", "france vingt quatre"] and second.says == ["france 24 español"]      # one is "france 24"
 
